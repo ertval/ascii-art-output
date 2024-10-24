@@ -18,7 +18,7 @@ func main() {
 		os.Exit(1)
     }
 
-	inputString, bannerName, color, keywordToColor, outputName, BannerExists := GetInput()
+	inputString, bannerName, color, keywordToColor, outputName, BannerExists, ColoriseAll := GetInput()
 	
 	// Load the banner file
 	bannerFilePath := filepath.Join("banners", bannerName+".txt")
@@ -62,7 +62,7 @@ func main() {
 					for k := 0; k < keywordLength; k++ {
 						ch := lineRunes[pos+k]
 						artLines, ok := bannerMap[ch]
-						if !ok {
+						if ok == false {
 							artLines = bannerMap[' ']
 						}
 						outputArtLine := artLines[i]
@@ -76,8 +76,12 @@ func main() {
 					artLines, ok := bannerMap[ch]
 					if !ok {
 						artLines = bannerMap[' ']
+					} 
+					if ColoriseAll == true {
+						outputLine += applyColor(artLines[i], color)
+					} else {
+						outputLine += artLines[i]
 					}
-					outputLine += artLines[i]
 					pos++
 				}
 			}

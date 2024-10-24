@@ -7,11 +7,11 @@ import (
 	"slices"
 )
 
-func GetInput() (inputString string, bannerName string, color string, keywordToColor string, outputName string, BannerExists bool) {
+func GetInput() (inputString string, bannerName string, color string, keywordToColor string, outputName string, BannerExists bool, ColoriseAll bool) {
 
 	// Initialize variables
 	bannerName = "standard" // Default banner
-	ColoriseAll := true
+	ColoriseAll = true
 	BannerExists = true
 	outputName = ""
 	bannerSet, err := loadTheBanners()
@@ -109,7 +109,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		os.Exit(1)
 	}
 	// UNCOMMENT ONLY FOR DEBBUGING
-	
+	/*
 	fmt.Println("Keyword:", keywordToColor)
 	fmt.Println("color:", color)
 	fmt.Printf("Input String: %s\n", inputString)
@@ -141,7 +141,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		BannerExists = false
 		fmt.Printf("Banner %s does not exist. Using standard.\n", bannerName)
 	}
-	
+
 	//Check if any usuless arguments are given
 	arguments := []string{"--output="+outputName,bannerName,inputString,keywordToColor,"--color="+color}
  
@@ -152,5 +152,5 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 			os.Exit(1)
 		}
 	}
-	return inputString, bannerName, color, keywordToColor, outputName ,BannerExists
+	return inputString, bannerName, color, keywordToColor, outputName ,BannerExists ,ColoriseAll
 }
