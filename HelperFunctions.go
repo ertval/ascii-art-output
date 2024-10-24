@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"strings"
-	"errors"
 )
 
 // Helper function to print usage instructions
@@ -19,12 +18,16 @@ Options:
 Arguments:
   STRING                     The input string for ASCII art.
   BANNER                     The banner style (e.g., standard, shadow, block).
-
+  --color                    The color (e.g., red, yellow, cyan.The string should be placed after the option).
+  --output                   The output file name.
 Example:
   go run . --output=hello.txt "Hello, World!" standard
   go run . "Hello, World!" standard --output=hello.txt
   go run . standard --output=hello.txt "Hello, World!"
   go run . --color=<color> <substring to be colored> "something"
+
+  ` +"\033[31mUsing"+` only TEXT and BANNER REQUIRES the FORMAT : ` +"\033[37m"+ `go run . [STRING] [BANNER]
+
 `
     fmt.Println(usage)
 }
@@ -214,28 +217,43 @@ func getAvailableBanners(bannersDir string) ([]string, error) {
 	return banners, nil
 }
 
-//OUTPUT
+func loadTheBanners() (map[string]bool, error) {
+    // Get the list of available banners
+    availableBanners, err := getAvailableBanners("banners")
+    if err != nil {
+        return nil, fmt.Errorf("Error retrieving available banners: %v", err)
+    }
+
+    // Create a set of available banners for quick lookup
+    bannerSet := make(map[string]bool)
+    for _, b := range availableBanners {
+        bannerSet[strings.ToLower(b)] = true
+    }
+
+    // Return the bannerSet
+    return bannerSet, nil
+}
 // GetOutputFileName extracts the filename from a string formatted as "--output=<fileName.txt>" or "--output=fileName.txt"
 // It returns the filename and an error if the format is incorrect or the flag is not found.
-func GetOutputFileName(arg string) (string, error) {
-    const prefix = "--output="
+// func GetOutputFileName(arg string) (string, error) {
+//     const prefix = "--output="
     
-    // Check if the argument starts with the expected prefix
-    if !strings.HasPrefix(arg, prefix) {
-        return "", errors.New("argument does not start with '--output='")
-    }
+//     // Check if the argument starts with the expected prefix
+//     if !strings.HasPrefix(arg, prefix) {
+//         return "", errors.New("argument does not start with '--output='")
+//     }
     
-    // Extract the value after the prefix
-    value := strings.TrimPrefix(arg, prefix)
+//     // Extract the value after the prefix
+//     value := strings.TrimPrefix(arg, prefix)
     
-    // Remove angle brackets if present
-    value = strings.Trim(value, "<>")
+//     // Remove angle brackets if present
+//     value = strings.Trim(value, "<>")
     
-    // Validate that the extracted value is not empty
-    if value == "" {
-        return "result", errors.New("no filename provided after '--output=', set to default")
-    }
+//     // Validate that the extracted value is not empty
+//     if value == "" {
+//         return "result", errors.New("no filename provided after '--output=', set to default")
+//     }
     
-    return value, nil
-}
+//     return value, nil
+// }
 
