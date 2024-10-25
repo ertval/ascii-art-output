@@ -82,7 +82,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		if !strings.HasPrefix(arg, "--") && (inputString == "") {
 			inputString = arg
 		}
-		fmt.Println(inputString, "," ,i)
+		
 		i++
 
 	}
@@ -109,7 +109,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		os.Exit(1)
 	}
 	// UNCOMMENT ONLY FOR DEBBUGING
-	
+	/*
 		fmt.Println("Keyword:", keywordToColor)
 		fmt.Println("color:", color)
 		fmt.Printf("Input String: %s\n", inputString)
