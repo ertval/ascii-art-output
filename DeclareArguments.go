@@ -3,12 +3,11 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 	"slices"
+	"strings"
 )
 
 func GetInput() (inputString string, bannerName string, color string, keywordToColor string, outputName string, BannerExists bool, ColoriseAll bool) {
-
 	// Initialize variables
 	bannerName = "standard" // Default banner
 	ColoriseAll = true
@@ -21,24 +20,24 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 	}
 
 	// Check if at least 2 aruments exist
-	if len(os.Args) < 2  || len(os.Args) > 6 {
+	if len(os.Args) < 2 || len(os.Args) > 6 {
 		printUsage()
 		os.Exit(1)
 	}
 
-	//Check if its not string for the STRING BANNER format
+	// Check if its not string for the STRING BANNER format
 	if len(os.Args) == 3 && bannerSet[strings.ToLower(os.Args[1])] && bannerSet[strings.ToLower(os.Args[2])] {
 		inputString = os.Args[1]
 	} else if bannerSet[strings.ToLower(os.Args[1])] && len(os.Args) == 3 || (strings.HasPrefix(os.Args[1], "--") && (strings.HasPrefix(os.Args[2], "--"))) {
 		printUsage()
 		os.Exit(1)
 	}
-	// Check always,if option color exists and its not at the end. 
-	if strings.HasPrefix(os.Args[len(os.Args)-1], "--color=") && len(os.Args) > 2{
+	// Check always,if option color exists and its not at the end.
+	if strings.HasPrefix(os.Args[len(os.Args)-1], "--color=") && len(os.Args) > 2 {
 		printUsage()
 		os.Exit(1)
 	}
-	//Incase banner is given as the onpy argument means its the string 
+	// Incase banner is given as the only argument means its the string
 	SetBanner := true
 	if len(os.Args) == 2 && bannerSet[strings.ToLower(os.Args[1])] {
 		inputString = os.Args[1]
@@ -52,12 +51,12 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 			color = strings.TrimPrefix(arg, "--color=")
 			// Do not increment 'i' here
 			if i+2 < len(os.Args) {
-				//since the next arg from the color will be the keyword or the string
+				// since the next arg from the color will be the keyword or the string
 				keywordCandidate := os.Args[i+1]
 				stringCandidate := os.Args[i+2]
 				// Check if the next arguments are not an option or banner name
 				ColoriseOneWord := !strings.HasPrefix(keywordCandidate, "--") && !bannerSet[strings.ToLower(keywordCandidate)] && !strings.HasPrefix(stringCandidate, "--")
-				if ColoriseOneWord == true{
+				if ColoriseOneWord == true {
 					keywordToColor = keywordCandidate
 					ColoriseAll = false
 					inputString = stringCandidate
@@ -80,27 +79,27 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 			bannerName = arg
 		}
 		// check for valid inputs (this is used incase color option doesnt exist)
-		if !strings.HasPrefix(arg, "--") && (inputString == "" ) {
+		if !strings.HasPrefix(arg, "--") && (inputString == "") {
 			inputString = arg
 		}
 		i++
-		
+
 	}
-	
+
 	// Check if you need to colorise the hole string
 	if ColoriseAll == true {
 		keywordToColor = inputString
-	} 
+	}
 	// IF for string and color positions
 	ColorPosition := 0
 	StringPosition := 0
 	for i := range os.Args {
 		arg := os.Args[i]
-		if strings.HasPrefix(arg,"--color=") {
-			ColorPosition = i 
+		if strings.HasPrefix(arg, "--color=") {
+			ColorPosition = i
 		}
 		if inputString == arg {
-			StringPosition = i 
+			StringPosition = i
 		}
 	}
 	if ColorPosition > StringPosition {
@@ -110,47 +109,46 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 	}
 	// UNCOMMENT ONLY FOR DEBBUGING
 	/*
-	fmt.Println("Keyword:", keywordToColor)
-	fmt.Println("color:", color)
-	fmt.Printf("Input String: %s\n", inputString)
-	fmt.Printf("Banner Name: %s\n", bannerName)
-	fmt.Printf("Output File: %s\n", outputName)
+		fmt.Println("Keyword:", keywordToColor)
+		fmt.Println("color:", color)
+		fmt.Printf("Input String: %s\n", inputString)
+		fmt.Printf("Banner Name: %s\n", bannerName)
+		fmt.Printf("Output File: %s\n", outputName)
 
-	//*/	
+		//*/
 	count := 0
 	// check if more than one banners are given
-		for i := 1; i < len(os.Args); i++{
-			arg := os.Args[i]
-			for j := len(os.Args)-1; j > 0; j-- {
-				if os.Args[j] == arg && bannerSet[strings.ToLower(arg)]{
-					count++
-				}
-			}
-			if count < 2 {
-				count = 0
-			} else if bannerName != inputString{
-				fmt.Println("Detected more than 1 banner format.")
-				printUsage()
-				os.Exit(1)
-				break
+	for i := 1; i < len(os.Args); i++ {
+		arg := os.Args[i]
+		for j := len(os.Args) - 1; j > 0; j-- {
+			if os.Args[j] == arg && bannerSet[strings.ToLower(arg)] {
+				count++
 			}
 		}
-	
+		if count < 2 || (count <= 2 && bannerName == inputString) || (bannerName == inputString && color != "" && count <= 3) {
+			count = 0
+		} else {
+			fmt.Println("Detected more than 1 banner format.")
+			printUsage()
+			os.Exit(1)
+			break
+		}
+	}
 
 	if !bannerSet[strings.ToLower(bannerName)] {
 		BannerExists = false
 		fmt.Printf("Banner %s does not exist. Using standard.\n", bannerName)
 	}
 
-	//Check if any usuless arguments are given
-	arguments := []string{"--output="+outputName,bannerName,inputString,keywordToColor,"--color="+color}
- 
- 	for i := 1; i < len(os.Args); i++ {
+	// Check if any usuless arguments are given
+	arguments := []string{"--output=" + outputName, bannerName, inputString, keywordToColor, "--color=" + color}
+
+	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
 		if !(slices.Contains(arguments, arg)) {
 			fmt.Println("Exitting..... Unkown Command --> " + arg)
 			os.Exit(1)
 		}
 	}
-	return inputString, bannerName, color, keywordToColor, outputName ,BannerExists ,ColoriseAll
+	return inputString, bannerName, color, keywordToColor, outputName, BannerExists, ColoriseAll
 }
