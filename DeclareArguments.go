@@ -55,7 +55,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 				keywordCandidate := os.Args[i+1]
 				stringCandidate := os.Args[i+2]
 				// Check if the next arguments are not an option or banner name
-				ColoriseOneWord := !strings.HasPrefix(keywordCandidate, "--") && !bannerSet[strings.ToLower(keywordCandidate)] && !strings.HasPrefix(stringCandidate, "--")
+				ColoriseOneWord := !strings.HasPrefix(keywordCandidate, "--") && !bannerSet[strings.ToLower(keywordCandidate)] && !strings.HasPrefix(stringCandidate, "--") && !bannerSet[strings.ToLower(stringCandidate)]
 				if ColoriseOneWord == true {
 					keywordToColor = keywordCandidate
 					ColoriseAll = false
@@ -82,6 +82,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		if !strings.HasPrefix(arg, "--") && (inputString == "") {
 			inputString = arg
 		}
+		fmt.Println(inputString, "," ,i)
 		i++
 
 	}
@@ -108,7 +109,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		os.Exit(1)
 	}
 	// UNCOMMENT ONLY FOR DEBBUGING
-	/*
+	
 		fmt.Println("Keyword:", keywordToColor)
 		fmt.Println("color:", color)
 		fmt.Printf("Input String: %s\n", inputString)
