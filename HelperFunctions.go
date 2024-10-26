@@ -18,7 +18,7 @@ Options:
 Arguments:
   STRING                     The input string for ASCII art.
   BANNER                     The banner style (e.g., standard, shadow, block).
-  --color                    The color (e.g., red, yellow, cyan.The string should be placed after the option).
+  --color                    The color (e.g., red, yellow, cyan. The string should be placed after the option).
   --output                   The output file name.
 Example:
   go run . --output=hello.txt "Hello, World!" standard
