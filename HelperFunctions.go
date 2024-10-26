@@ -25,6 +25,7 @@ Example:
   go run . "Hello, World!" standard --output=hello.txt
   go run . standard --output=hello.txt "Hello, World!"
   go run . --color=<color> <substring to be colored> "something"
+  go run . --color=<cyan> some "something"
 
   ` + "\033[31mUsing" + ` only TEXT and BANNER REQUIRES the FORMAT : ` + "\033[37m" + `go run . [STRING] [BANNER]
 
