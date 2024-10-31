@@ -82,7 +82,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		if !strings.HasPrefix(arg, "--") && (inputString == "") {
 			inputString = arg
 		}
-		
+
 		i++
 
 	}
@@ -147,7 +147,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
 		if !(slices.Contains(arguments, arg)) {
-			fmt.Println("Exitting..... Unkown Command --> " + arg)
+			fmt.Println("go run . --output=<fileName.txt> something standard")
 			os.Exit(1)
 		}
 	}

@@ -11,15 +11,15 @@ import (
 const bannerHeight = 8
 
 func main() {
-   // Get the list of available banners
-    availableBanners, err := getAvailableBanners("banners")
-    if err != nil {
-    	fmt.Errorf("Error retrieving available banners: %v", err)
+	// Get the list of available banners
+	availableBanners, err := getAvailableBanners("banners")
+	if err != nil {
+		fmt.Errorf("Error retrieving available banners: %v", err)
 		os.Exit(1)
-    }
+	}
 
 	inputString, bannerName, color, keywordToColor, outputName, BannerExists, ColoriseAll := GetInput()
-	
+
 	// Load the banner file
 	bannerFilePath := filepath.Join("banners", bannerName+".txt")
 	bannerMap, err := createBannerMap(bannerFilePath)
@@ -50,7 +50,7 @@ func main() {
 		keywordRunes := []rune(keywordToColor)
 		lineLength := len(lineRunes)
 		keywordLength := len(keywordRunes)
-	
+
 		// Generate ASCII art for the line
 		for i := 0; i < bannerHeight; i++ {
 			var outputLine string
@@ -66,7 +66,9 @@ func main() {
 							artLines = bannerMap[' ']
 						}
 						outputArtLine := artLines[i]
-						outputArtLine = applyColor(outputArtLine, color)
+						if outputName == "" {
+							outputArtLine = applyColor(outputArtLine, color)
+						}
 						outputLine += outputArtLine
 					}
 					pos += keywordLength
@@ -76,7 +78,7 @@ func main() {
 					artLines, ok := bannerMap[ch]
 					if !ok {
 						artLines = bannerMap[' ']
-					} 
+					}
 					if ColoriseAll == true {
 						outputLine += applyColor(artLines[i], color)
 					} else {
