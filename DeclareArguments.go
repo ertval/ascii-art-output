@@ -109,14 +109,14 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 		os.Exit(1)
 	}
 	// UNCOMMENT ONLY FOR DEBBUGING
-	/*
-		fmt.Println("Keyword:", keywordToColor)
-		fmt.Println("color:", color)
-		fmt.Printf("Input String: %s\n", inputString)
-		fmt.Printf("Banner Name: %s\n", bannerName)
-		fmt.Printf("Output File: %s\n", outputName)
 
-		//*/
+	fmt.Println("Keyword:", keywordToColor)
+	fmt.Println("color:", color)
+	fmt.Printf("Input String: %s\n", inputString)
+	fmt.Printf("Banner Name: %s\n", bannerName)
+	fmt.Printf("Output File: %s\n", outputName)
+
+	//*/
 	count := 0
 	// check if more than one banners are given
 	for i := 1; i < len(os.Args); i++ {
@@ -147,7 +147,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
 		if !(slices.Contains(arguments, arg)) {
-			fmt.Println("go run . --output=<fileName.txt> something standard")
+			printUsage()
 			os.Exit(1)
 		}
 	}

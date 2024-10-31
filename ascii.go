@@ -79,7 +79,7 @@ func main() {
 					if !ok {
 						artLines = bannerMap[' ']
 					}
-					if ColoriseAll == true {
+					if ColoriseAll == true && outputName == "" {
 						outputLine += applyColor(artLines[i], color)
 					} else {
 						outputLine += artLines[i]
