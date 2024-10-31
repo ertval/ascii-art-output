@@ -116,7 +116,7 @@ func GetInput() (inputString string, bannerName string, color string, keywordToC
 	// fmt.Printf("Banner Name: %s\n", bannerName)
 	// fmt.Printf("Output File: %s\n", outputName)
 	//*/
-	
+
 	count := 0
 	// check if more than one banners are given
 	for i := 1; i < len(os.Args); i++ {
