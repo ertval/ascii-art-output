@@ -61,85 +61,26 @@ func getColorCode(color string) string {
 	for _, part := range parts {
 		switch part {
 		// Text Colors
-		case "black":
-			colorCodes += "\033[30m"
-		case "red":
-			colorCodes += "\033[31m"
-		case "green":
-			colorCodes += "\033[32m"
-		case "yellow":
-			colorCodes += "\033[33m"
-		case "blue":
-			colorCodes += "\033[34m"
-		case "magenta":
-			colorCodes += "\033[35m"
-		case "cyan":
-			colorCodes += "\033[36m"
-		case "white":
-			colorCodes += "\033[37m"
+		case "black", "rgb(0,0,0)":
+			colorCodes += "\033[30m" // ANSI
+		case "red", "rgb(255,0,0)":
+			colorCodes += "\033[31m" // ANSI
+		case "green", "rgb(0,255,0)":
+			colorCodes += "\033[32m" // ANSI
+		case "yellow", "rgb(255,255,0)":
+			colorCodes += "\033[33m" // ANSI
+		case "blue", "rgb(0,0,255)":
+			colorCodes += "\033[34m" // ANSI
+		case "magenta", "rgb(255,0,255)":
+			colorCodes += "\033[35m" // ANSI
+		case "cyan", "rgb(0,255,255)":
+			colorCodes += "\033[36m" // ANSI
+		case "white", "rgb(255,255,255)":
+			colorCodes += "\033[37m" // ANSI
 		case "bright", "light":
 			// Skip, as 'bright' is part of the next color
-		case "bright black", "gray", "grey":
-			colorCodes += "\033[90m"
-		case "bright red":
-			colorCodes += "\033[91m"
-		case "bright green":
-			colorCodes += "\033[92m"
-		case "bright yellow":
-			colorCodes += "\033[93m"
-		case "bright blue":
-			colorCodes += "\033[94m"
-		case "bright magenta":
-			colorCodes += "\033[95m"
-		case "bright cyan":
-			colorCodes += "\033[96m"
-		case "bright white":
-			colorCodes += "\033[97m"
-		// Background Colors
-		case "bg", "background":
-			// Skip, as 'bg' is part of the next color
-		case "bg black":
-			colorCodes += "\033[40m"
-		case "bg red":
-			colorCodes += "\033[41m"
-		case "bg green":
-			colorCodes += "\033[42m"
-		case "bg yellow":
-			colorCodes += "\033[43m"
-		case "bg blue":
-			colorCodes += "\033[44m"
-		case "bg magenta":
-			colorCodes += "\033[45m"
-		case "bg cyan":
-			colorCodes += "\033[46m"
-		case "bg white":
-			colorCodes += "\033[47m"
-		case "bg bright black", "bg gray", "bg grey":
-			colorCodes += "\033[100m"
-		case "bg bright red":
-			colorCodes += "\033[101m"
-		case "bg bright green":
-			colorCodes += "\033[102m"
-		case "bg bright yellow":
-			colorCodes += "\033[103m"
-		case "bg bright blue":
-			colorCodes += "\033[104m"
-		case "bg bright magenta":
-			colorCodes += "\033[105m"
-		case "bg bright cyan":
-			colorCodes += "\033[106m"
-		case "bg bright white":
-			colorCodes += "\033[107m"
-		// Text Styles
-		case "bold":
-			colorCodes += "\033[1m"
-		case "underline":
-			colorCodes += "\033[4m"
-		case "reversed":
-			colorCodes += "\033[7m"
-		default:
-			colorCodes += "\033[30m"
-			// Handle unknown parts or ignore
+		case "bright black", "gray", "grey", "rgb(169,169,169)":
+			colorCodes += "\033[90m" // ANSI
 		}
 	}
 	if colorCodes == "" {
