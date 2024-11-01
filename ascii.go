@@ -15,7 +15,8 @@ func main() {
 	availableBanners, err := getAvailableBanners("banners")
 	if err != nil {
 		fmt.Errorf("Error retrieving available banners: %v", err)
-		os.Exit(1)
+		return
+		// os.Exit(1)
 	}
 
 	inputString, bannerName, color, keywordToColor, outputName, BannerExists, ColoriseAll := GetInput()

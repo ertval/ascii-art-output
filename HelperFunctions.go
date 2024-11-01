@@ -140,7 +140,7 @@ func createBannerMap(bannerFileName string) (map[rune][]string, error) {
 }
 
 // getAvailableBanners lists the available banners in the banners directory
-func getAvailableBanners(bannersDir string) ([]string, error) {
+func  getAvailableBanners(bannersDir string) ([]string, error) {
 	filesDir, err := os.ReadDir(bannersDir)
 	if err != nil {
 		return nil, err
